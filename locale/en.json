@@ -1,6 +1,6 @@
 {
   "meta": {
     "title": "Interaction notification",
-    "description": "Shows a system notification when the agent asks a question, asks you to review a plan, or requests permission while the window is unfocused; clicking it brings the window forward."
+    "description": "Shows a system notification when the agent asks a question, asks you to review a plan, or requests permission while the window is unfocused, and when a turn finishes; clicking it brings the window forward."
   }
 }

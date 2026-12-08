@@ -5,9 +5,11 @@
 # sticky:            true  = the toast stays until closed by hand (requireInteraction)
 #                    false = it dismisses like the turn-completed toast
 # onlyWhenUnfocused: true  = stay silent while the app window has focus
+# notifyTurnComplete: true = also announce a turn that finished while you were away
 - insert:
     - id: client-ui-interaction-notify
       name: dsh-client-ui-interaction-notify
       config:
         sticky: true
         onlyWhenUnfocused: true
+        notifyTurnComplete: true

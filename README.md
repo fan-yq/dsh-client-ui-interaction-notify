@@ -1,13 +1,15 @@
 # dsh-client-ui-interaction-notify
 
-为 DSH（DeepSeek Harness）桌面端的**待处理交互**弹系统通知：窗口不在前台时，agent 提问、请求确认计划、请求工具权限，都会在 Windows 通知中心 / macOS 通知中心弹一条通知，点击即把窗口拉到前台。
+为 DSH（DeepSeek Harness）桌面端的**待处理交互**和**回合结束**弹系统通知：窗口不在前台时，agent 提问、请求确认计划、请求工具权限，都会在 Windows 通知中心 / macOS 通知中心（Linux 上是桌面环境的通知服务）弹一条通知，点击即把窗口拉到前台。Web 客户端本身不发系统通知，所以回合结束的那条也由本插件补上。
 
 ## 行为
 
 - 监听 `ctx.uiSession.sessionStatus` 里每一类待处理交互：
   - `question` / `plan-review`（`ask_user_question` 提问、计划确认）→ 「DSH 需要你的回答」/「DSH 需要你确认计划」
   - `approval`（工具权限授权弹窗）→ 「DSH 等待你的授权」，正文是「工具名：理由」
+- 监听 `ctx.uiSession.sessionStatus` 里每个会话的 `running`：`true → false`（且窗口不在前台）时弹「DSH 已完成」，正文是会话标题，自带的回合结束通知等价物。
 - 多题合并成一条，正文取第一题；卡片被回答、取消或会话解绑后通知自动关闭。
+- 通知图标用内嵌的 DSH app icon（192×192 PNG，data URI），不依赖站点 favicon，浏览器和桌面壳里都显示 DSH 图标。
 - 页面加载时已存在的卡片不会补弹，避免刷新页面刷屏。
 - 弹不弹的判定（`onlyWhenUnfocused: true` 时）：
   - 窗口不在前台（`document.visibilityState === "hidden" || !document.hasFocus()`，被别的程序盖住也算）→ 弹；
@@ -27,11 +29,12 @@
     - id: client-ui-interaction-notify
       name: dsh-client-ui-interaction-notify
       config:
-        sticky: true            # true=必须手动关闭；false=由系统自动消失
-        onlyWhenUnfocused: true # true=窗口在前台时不弹；false=总是弹
+        sticky: true             # true=交互通知必须手动关闭；false=由系统自动消失
+        onlyWhenUnfocused: true  # true=窗口在前台时不弹；false=总是弹
+        notifyTurnComplete: true # true=回合结束也弹（窗口不在前台时）；false=不弹
 ```
 
-省略的字段回落到默认值 `sticky: true`、`onlyWhenUnfocused: true`。
+省略的字段回落到默认值 `sticky: true`、`onlyWhenUnfocused: true`、`notifyTurnComplete: true`。回合结束的通知固定不 sticky（与桌面端的回合结束 toast 一致）。
 
 ## 安装
 
@@ -50,7 +53,7 @@ pnpm add "github:fan-yq/dsh-client-ui-interaction-notify"
 
 ## 依赖的客户端接口
 
-- `ctx.uiSession.sessionStatus`：每个会话最多一条 `pendingInteraction`，正是输入框上方那张卡片
+- `ctx.uiSession.sessionStatus`：每个会话最多一条 `pendingInteraction`（正是输入框上方那张卡片），以及 `running` 标志（回合结束靠它的下降沿判断）
 - `ctx.sessions.list`：`retainedBy.mainView` 标记主视图正在显示的那个会话（侧边栏高亮用的是同一信号）
 - 配置全局 `__DSH_INTERACTION_NOTIFY_CONFIG__`：由 Host 半通过 `webserver/index-inject` 注入
 
