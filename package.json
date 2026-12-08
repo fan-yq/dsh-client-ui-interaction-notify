@@ -1,0 +1,53 @@
+{
+  "name": "dsh-client-ui-interaction-notify",
+  "version": "0.1.0",
+  "description": "Desktop notifications for pending DSH interactions (questions, plan reviews, permission approvals) while the window is unfocused",
+  "keywords": [
+    "dsh",
+    "deepseek-harness",
+    "dsh-plugin",
+    "notification",
+    "desktop",
+    "electron"
+  ],
+  "license": "MIT",
+  "author": "fan-yq",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/fan-yq/dsh-client-ui-interaction-notify.git"
+  },
+  "bugs": {
+    "url": "https://github.com/fan-yq/dsh-client-ui-interaction-notify/issues"
+  },
+  "homepage": "https://github.com/fan-yq/dsh-client-ui-interaction-notify#readme",
+  "type": "module",
+  "private": true,
+  "main": "lib/index.js",
+  "exports": {
+    ".": "./lib/index.js",
+    "./client": "./lib/client.js",
+    "./cordis.patch.yml": "./cordis.patch.yml",
+    "./locale/*.json": "./locale/*.json",
+    "./icon": "./icon.svg",
+    "./package.json": "./package.json"
+  },
+  "files": [
+    "lib",
+    "cordis.patch.yml",
+    "locale/*.json",
+    "README.md",
+    "LICENSE",
+    "icon.svg"
+  ],
+  "engines": {
+    "dsh": ">=0.2.2-0"
+  },
+  "dsh": {
+    "bundle": {
+      "patch": "./cordis.patch.yml"
+    },
+    "client": {
+      "platform": "web"
+    }
+  }
+}

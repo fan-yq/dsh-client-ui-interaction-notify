@@ -1,0 +1,13 @@
+# Bundles layer: mount the pending-interaction notifier into every profile that
+# selects this bundle. The row names this same package; its host half publishes
+# the config below, and its browser half raises the toasts.
+#
+# sticky:            true  = the toast stays until closed by hand (requireInteraction)
+#                    false = it dismisses like the turn-completed toast
+# onlyWhenUnfocused: true  = stay silent while the app window has focus
+- insert:
+    - id: client-ui-interaction-notify
+      name: dsh-client-ui-interaction-notify
+      config:
+        sticky: true
+        onlyWhenUnfocused: true
