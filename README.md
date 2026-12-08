@@ -9,7 +9,11 @@
   - `approval`（工具权限授权弹窗）→ 「DSH 等待你的授权」，正文是「工具名：理由」
 - 多题合并成一条，正文取第一题；卡片被回答、取消或会话解绑后通知自动关闭。
 - 页面加载时已存在的卡片不会补弹，避免刷新页面刷屏。
-- 默认只在**窗口不在前台**时弹（`document.visibilityState === "hidden" || !document.hasFocus()`），窗口被别的程序盖住也算「不在前台」。
+- 弹不弹的判定（`onlyWhenUnfocused: true` 时）：
+  - 窗口不在前台（`document.visibilityState === "hidden" || !document.hasFocus()`，被别的程序盖住也算）→ 弹；
+  - 窗口在前台，但这条卡片属于**主视图没在显示的那个会话**（别的会话在等回答，你正在看当前会话）→ 弹；
+  - 窗口在前台且这条卡片就在你眼前 → 不弹。
+- `onlyWhenUnfocused: false` 时无条件弹。
 
 > ⚠️ 不要给 `Notification` 传 `tag`。在 Electron + Windows 组合下，带 `tag` 的通知会被系统静默丢弃
 > （构造成功、`show` 事件不触发、界面无任何提示），去掉 `tag` 就正常显示。去重靠插件内的 `live` Map。
@@ -47,6 +51,7 @@ pnpm add "github:fan-yq/dsh-client-ui-interaction-notify"
 ## 依赖的客户端接口
 
 - `ctx.uiSession.sessionStatus`：每个会话最多一条 `pendingInteraction`，正是输入框上方那张卡片
+- `ctx.sessions.list`：`retainedBy.mainView` 标记主视图正在显示的那个会话（侧边栏高亮用的是同一信号）
 - 配置全局 `__DSH_INTERACTION_NOTIFY_CONFIG__`：由 Host 半通过 `webserver/index-inject` 注入
 
 > 不要用 `sessions.binding(id).session.projections.faceOf('userQuestions')` 做数据源：只有 timed 模式
