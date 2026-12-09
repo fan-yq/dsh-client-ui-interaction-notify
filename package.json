@@ -1,6 +1,6 @@
 {
   "name": "dsh-client-ui-interaction-notify",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "description": "Desktop notifications for pending DSH interactions (questions, plan reviews, permission approvals) while the window is unfocused",
   "keywords": [
     "dsh",
