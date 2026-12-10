@@ -8,6 +8,11 @@
 # notifyTurnComplete: true = also announce a turn that finished while you were away
 # stickyTurnComplete: true  = the finished-turn toast stays until closed by hand
 #                    false = it dismisses itself like the shell's own turn toast
+# showTime:          true  = prefix the body with the local clock time (HH:MM:SS)
+#
+# These values are defaults for the bundle layer: the Plugins page edits the
+# same fields through the row's Settings form, and that write lands in the
+# active profile's patch, which overrides this file.
 - insert:
     - id: client-ui-interaction-notify
       name: dsh-client-ui-interaction-notify
@@ -16,3 +21,4 @@
         onlyWhenUnfocused: true
         notifyTurnComplete: true
         stickyTurnComplete: true
+        showTime: true

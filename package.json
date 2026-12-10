@@ -1,7 +1,7 @@
 {
   "name": "dsh-client-ui-interaction-notify",
-  "version": "0.1.1",
-  "description": "Desktop notifications for pending DSH interactions (questions, plan reviews, permission approvals) while the window is unfocused",
+  "version": "0.2.0",
+  "description": "Desktop notifications for pending DSH interactions (questions, plan reviews, permission approvals) while the window is unfocused, with a timestamp on every notification and a configuration page on the bundle's Plugins page",
   "keywords": [
     "dsh",
     "deepseek-harness",
@@ -41,6 +41,9 @@
   ],
   "engines": {
     "dsh": ">=0.2.2-0"
+  },
+  "dependencies": {
+    "@deepseek-ai/schemastery": "^3.19.0"
   },
   "dsh": {
     "bundle": {
